@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Number Guess Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a, #0e0e0e);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    p {
+      font-size: 40px;
+      font-weight: 900;
+      color: #ff1e56;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 6px #000;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .button-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px; /* increased gap */
+      margin-bottom: 30px;
+    }
+
+    button {
+      width: 140px;
+      height: 60px;
+      font-size: 20px;
+      font-weight: bold;
+      border: 2px solid #ff1e56;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1c1c1c, #2e2e2e);
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(255, 30, 86, 0.4);
+    }
+
+    button:hover {
+      background-color: #ff1e56;
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 10px 25px rgba(255, 30, 86, 0.6);
+    }
+
+    button:active {
+      transform: scale(0.95);
+      background-color: #cc173f;
+    }
+
+    .reset-btn {
+      width: 180px;
+      height: 60px;
+      border: 2px solid #ffffff;
+      color: #ff1e56;
+      background: linear-gradient(145deg, #2e2e2e, #1c1c1c);
+      border-radius: 14px;
+    }
+
+    .reset-btn:hover {
+      background: #ff1e56;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <p>Number Guess Game</p>
+
+  <div class="button-container">
+    <button onclick="userchoice = 1; NGG(userchoice);">1</button>
+    <button onclick="userchoice = 2; NGG(userchoice);">2</button>
+    <button onclick="userchoice = 3; NGG(userchoice);">3</button>
+    <button onclick="userchoice = 4; NGG(userchoice);">4</button>
+    <button onclick="userchoice = 5; NGG(userchoice);">5</button>
+    <button onclick="userchoice = 6; NGG(userchoice);">6</button>
+  </div>
+
+  <button class="reset-btn" onclick="scorereset();">Reset Score</button>
+
+  <script>
+    let userchoice = 0;
+
+    let score = JSON.parse(localStorage.getItem('score')) ||
+      { win: 0, lose: 0 };
+
+    function NGG(userchoice) {
+      let computerchoice = Math.floor(Math.random() * 6) + 1;
+      let result = '';
+
+      if (computerchoice === userchoice) {
+        result = 'win';
+        score.win++;
+      } else {
+        result = 'lose';
+        score.lose++;
+      }
+
+      localStorage.setItem('score', JSON.stringify(score));
+      alert(`🔥 You Pressed ${userchoice} while Computer generated ${computerchoice} — You ${result.toUpperCase()}!\n🏆 Wins = ${score.win} | ❌ Losses = ${score.lose}`);
+    }
+
+    function scorereset() {
+      score.win = 0;
+      score.lose = 0;
+      localStorage.removeItem('score');
+      alert("🔄 Score reset successfully!");
+    }
+  </script>
+
+</body>
+
+</html>
